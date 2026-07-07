@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Four Pillars of SaaS Survival — Ask Jeeves Crystal Ball Score</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#efe4c3;
+    --parchment-deep:#e6d8ad;
+    --ink:#2b2118;
+    --ink-soft:#5a4a38;
+    --gold:#d9a520;
+    --gold-deep:#a97a10;
+    --crimson:#9d3123;
+    --teal:#2e6e64;
+    --plum:#5c3a6e;
+    --steel:#44576e;
+    --rule:#c8b788;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#d9cba1;font-family:'Bitter',serif;color:var(--ink);
+    display:flex;justify-content:center;padding:24px 0;}
+  .poster{
+    width:1200px;position:relative;
+    background:
+      radial-gradient(ellipse at 50% 0%, #f4ecd2 0%, var(--parchment) 55%, var(--parchment-deep) 100%);
+    border:3px solid var(--ink);
+    box-shadow:0 0 0 6px var(--parchment), 0 0 0 8px var(--ink), 0 18px 50px rgba(43,33,24,.35);
+    padding:0 0 26px 0;
+  }
+  /* faint paper grain */
+  .poster::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* ---------- banner ---------- */
+  .banner-wrap{display:flex;justify-content:center;margin-top:30px;}
+  .banner{position:relative;background:linear-gradient(180deg,#f2c23a,var(--gold));
+    border:3px solid var(--ink);padding:14px 46px 12px;box-shadow:0 4px 0 rgba(43,33,24,.25);}
+  h1{font-family:'Rye',serif;font-size:44px;letter-spacing:1px;text-align:center;line-height:1.05;}
+  .sub{ text-align:center;margin:16px auto 0;max-width:760px;font-size:15.5px;color:var(--ink-soft);
+    font-style:italic;line-height:1.45;padding:0 20px;}
+  .sub b{color:var(--ink);font-style:normal;}
+  .formula{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;
+    margin-top:10px;color:var(--ink);}
+
+  /* ---------- weighting bar ---------- */
+  .weightbar{width:1080px;margin:22px auto 0;}
+  .weightbar .bar{display:flex;height:44px;border:3px solid var(--ink);box-shadow:0 3px 0 rgba(43,33,24,.2);}
+  .weightbar .seg{display:flex;align-items:center;justify-content:center;color:#f7efd6;
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.5px;}
+  .seg.moat{width:40%;background:var(--crimson);}
+  .seg.money{width:30%;background:var(--teal);}
+  .seg.love{width:15%;background:var(--plum);}
+  .seg.reck{width:15%;background:var(--steel);}
+  .weightbar .caption{display:flex;font-size:12.5px;margin-top:6px;color:var(--ink-soft);}
+  .weightbar .caption span{text-align:center;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+
+  /* ---------- pillars ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:1140px;margin:26px auto 0;}
+  .pillar{border:2.5px solid var(--ink);background:rgba(255,252,240,.45);padding:14px 14px 10px;position:relative;}
+  .pillar-head{display:flex;align-items:baseline;gap:8px;border-bottom:2.5px solid var(--ink);padding-bottom:8px;margin-bottom:6px;}
+  .pillar-head .roman{font-family:'Rye',serif;font-size:20px;}
+  .pillar-head h2{font-size:19px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;}
+  .pillar.reck .pillar-head h2{font-size:16.5px;letter-spacing:.2px;}
+  .pillar-head .wt{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;
+    padding:1px 7px;border:2px solid var(--ink);background:var(--parchment);}
+  .pillar .q{font-style:italic;font-size:13.5px;color:var(--ink-soft);margin-bottom:8px;line-height:1.35;}
+  .pillar.moat .pillar-head h2,.pillar.moat .roman{color:var(--crimson);}
+  .pillar.money .pillar-head h2,.pillar.money .roman{color:var(--teal);}
+  .pillar.love .pillar-head h2,.pillar.love .roman{color:var(--plum);}
+  .pillar.reck .pillar-head h2,.pillar.reck .roman{color:var(--steel);}
+  .signal{display:flex;gap:9px;padding:7px 0;border-top:1.5px dotted var(--rule);}
+  .signal:first-of-type{border-top:none;}
+  .signal .ico{font-size:19px;line-height:1.2;flex:0 0 24px;text-align:center;filter:saturate(.8);}
+  .signal .txt b{display:block;font-size:13.5px;font-weight:700;letter-spacing:.2px;}
+  .signal .txt span{font-size:12px;color:var(--ink-soft);line-height:1.3;display:block;}
+  .trap{margin-top:8px;border:1.5px dashed var(--crimson);padding:6px 8px;font-size:11.5px;
+    color:var(--crimson);line-height:1.3;background:rgba(157,49,35,.05);}
+  .trap b{font-weight:800;}
+
+  /* ---------- leaderboard ---------- */
+  .board{width:1140px;margin:28px auto 0;border:3px solid var(--ink);background:rgba(255,252,240,.55);
+    box-shadow:0 4px 0 rgba(43,33,24,.2);}
+  .board-head{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--parchment);
+    padding:10px 18px;}
+  .board-head .ball{font-size:30px;}
+  .board-head h2{font-family:'Rye',serif;font-size:26px;letter-spacing:1px;font-weight:400;}
+  .board-head .src{margin-left:auto;font-size:12px;font-style:italic;color:#d9cba1;text-align:right;line-height:1.3;}
+  table{width:100%;border-collapse:collapse;font-size:15px;}
+  th{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.6px;text-transform:uppercase;
+    border-bottom:2.5px solid var(--ink);padding:9px 10px;text-align:center;color:var(--ink-soft);}
+  th.co,td.co{text-align:left;padding-left:18px;}
+  td{padding:9px 10px;text-align:center;border-bottom:1.5px dotted var(--rule);
+    font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  tr:last-child td{border-bottom:none;}
+  td.co{font-family:'Bitter',serif;font-weight:800;font-size:16.5px;letter-spacing:.2px;}
+  td.co small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-soft);font-family:'Bitter',serif;}
+  td.total{font-weight:700;font-size:19px;}
+  td.tier{font-family:'Bitter',serif;font-weight:700;font-size:13.5px;white-space:nowrap;}
+  th.moatc,td.moatc{color:var(--crimson);} th.moneyc,td.moneyc{color:var(--teal);}
+  th.lovec,td.lovec{color:var(--plum);} th.reckc,td.reckc{color:var(--steel);}
+  td.total{color:var(--ink);}
+  .board-note{font-size:12px;font-style:italic;color:var(--ink-soft);padding:8px 18px 10px;
+    border-top:2px solid var(--ink);}
+
+  /* ---------- tiers ---------- */
+  .tiers{width:1140px;margin:22px auto 0;}
+  .tiers h3{font-family:'Rye',serif;font-size:20px;text-align:center;letter-spacing:1px;margin-bottom:10px;}
+  .tier-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+  .tier-card{border:2px solid var(--ink);background:rgba(255,252,240,.5);padding:8px 8px 9px;text-align:center;}
+  .tier-card .emo{font-size:22px;}
+  .tier-card b{display:block;font-size:13px;margin-top:2px;letter-spacing:.3px;}
+  .tier-card .range{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;color:var(--ink-soft);}
+  .tier-card p{font-size:10.8px;line-height:1.3;color:var(--ink-soft);margin-top:3px;}
+  .tier-card.hot{background:linear-gradient(180deg,#f4e3b0,#eed794);}
+
+  /* ---------- footer ---------- */
+  .foot{width:1140px;margin:20px auto 0;display:flex;justify-content:space-between;align-items:center;
+    border-top:2.5px solid var(--ink);padding-top:10px;font-size:12px;color:var(--ink-soft);}
+  .foot .verb{font-style:italic;}
+  .foot .verb b{color:var(--ink);font-style:normal;}
+  .foot .credit{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.4;}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="banner-wrap">
+    <div class="banner"><h1>THE FOUR PILLARS OF SaaS SURVIVAL</h1></div>
+  </div>
+  <p class="sub">The <b>Ask Jeeves Crystal Ball Score™ (AJ-CBS)</b> — a 16-signal estimate of whether your SaaS is
+  still standing, and independent, in five years. Every signal is a proxy for one question:
+  <b>when the AI-equipped competitor comes for your lunch, what stops them?</b></p>
+  <p class="formula">TOTAL = (MOAT×0.40 + MONEY×0.30 + LOVE×0.15 + RECKONING×0.15) × 10</p>
+
+  <div class="weightbar">
+    <div class="bar">
+      <div class="seg moat">40%</div><div class="seg money">30%</div>
+      <div class="seg love">15%</div><div class="seg reck">15%</div>
+    </div>
+    <div class="caption">
+      <span style="width:40%">I · The Moat</span><span style="width:30%">II · The Money</span>
+      <span style="width:15%">III · The Love</span><span style="width:15%">IV · The Reckoning</span>
+    </div>
+  </div>
+
+  <div class="pillars">
+
+    <div class="pillar moat">
+      <div class="pillar-head"><span class="roman">I</span><h2>The Moat</h2><span class="wt">40%</span></div>
+      <p class="q">Can you even be replaced?</p>
+      <div class="signal"><div class="ico">🗄️</div><div class="txt"><b>Data Moat</b><span>Proprietary, exclusive, compounds with time — makes the product better</span></div></div>
+      <div class="signal"><div class="ico">🕸️</div><div class="txt"><b>Network Effects</b><span>Each new user makes you harder to leave</span></div></div>
+      <div class="signal"><div class="ico">⛓️</div><div class="txt"><b>Switching Costs</b><span>Integrations, migrated data, retrained teams</span></div></div>
+      <div class="signal"><div class="ico">🧱</div><div class="txt"><b>Clone Resistance</b><span>Could a smart team + AI rebuild it in a quarter?</span></div></div>
+      <div class="signal"><div class="ico">⚙️</div><div class="txt"><b>Hardware Moat</b><span>Atoms, not bits — can't be git-cloned</span></div></div>
+      <div class="signal"><div class="ico">📜</div><div class="txt"><b>Legal Moat</b><span>Patents that actually block, not decorate</span></div></div>
+      <div class="trap"><b>Trap:</b> "we have a lot of data" ≠ moat. It only counts if it's exclusive and makes the product better.</div>
+    </div>
+
+    <div class="pillar money">
+      <div class="pillar-head"><span class="roman">II</span><h2>The Money</h2><span class="wt">30%</span></div>
+      <p class="q">Do the economics compound or leak?</p>
+      <div class="signal"><div class="ico">🪣</div><div class="txt"><b>Net Revenue Retention</b><span>Do you grow with the sales team turned off?</span></div></div>
+      <div class="signal"><div class="ico">💰</div><div class="txt"><b>Gross Margin</b><span>Real software profit, or reselling compute?</span></div></div>
+      <div class="signal"><div class="ico">🚀</div><div class="txt"><b>Growth Rate</b><span>Accelerating or coasting?</span></div></div>
+      <div class="signal"><div class="ico">🧠</div><div class="txt"><b>Revenue / Employee</b><span>Leverage per human — an AI-era survival metric</span></div></div>
+      <div class="signal"><div class="ico">📈</div><div class="txt"><b>Rule of 40</b><span>Growth% + profit% ≥ 40, or lighting money on fire</span></div></div>
+      <div class="trap"><b>Trap:</b> growth on bad retention is a bucket filling faster than it leaks — until the marketing budget stops.</div>
+    </div>
+
+    <div class="pillar love">
+      <div class="pillar-head"><span class="roman">III</span><h2>The Love</h2><span class="wt">15%</span></div>
+      <p class="q">Do customers want you, or are they just stuck?</p>
+      <div class="signal"><div class="ico">😊</div><div class="txt"><b>NPS / Loyalty</b><span>Would they choose you again, freely?</span></div></div>
+      <div class="signal"><div class="ico">🥧</div><div class="txt"><b>Customer Concentration</b><span>Would losing three logos end you?</span></div></div>
+      <div class="signal"><div class="ico">🪢</div><div class="txt"><b>Embeddedness</b><span>System of record, or a nice-to-have tab?</span></div></div>
+      <div class="trap"><b>Trap:</b> high switching cost + low satisfaction is a hostage situation. It ends the moment a better option appears.</div>
+    </div>
+
+    <div class="pillar reck">
+      <div class="pillar-head"><span class="roman">IV</span><h2>The Reckoning</h2><span class="wt">15%</span></div>
+      <p class="q">Can you survive the AI era specifically?</p>
+      <div class="signal"><div class="ico">🤖</div><div class="txt"><b>AI Threat Exposure</b><span>How much of your core can a model + agent now do for free?</span></div></div>
+      <div class="signal"><div class="ico">🌀</div><div class="txt"><b>AI Compounding</b><span>Does AI make you stronger in a way rivals can't copy?</span></div></div>
+      <div class="trap"><b>Same wave, opposite ends:</b> AI needs Stripe (9/9). AI replaces Calendly (3/3). Your data decides which end you're on.</div>
+    </div>
+
+  </div>
+
+  <div class="board">
+    <div class="board-head">
+      <span class="ball">🔮</span>
+      <h2>CRYSTAL BALL LEADERBOARD</h2>
+      <span class="src">Five companies, sixteen signals.<br>Most recent filings &amp; letters, early–mid 2026.</span>
+    </div>
+    <table>
+      <tr>
+        <th>#</th><th class="co">Company</th><th>RE Score</th>
+        <th class="moatc">Moat ×.40</th><th class="moneyc">Money ×.30</th>
+        <th class="lovec">Love ×.15</th><th class="reckc">Reckoning ×.15</th>
+        <th>Total</th><th>Tier</th>
+      </tr>
+      <tr>
+        <td>1</td><td class="co">Stripe<small>AI is a tailwind, not a threat</small></td><td>8</td>
+        <td class="moatc">6.7</td><td class="moneyc">8.8</td><td class="lovec">9.0</td><td class="reckc">9.0</td>
+        <td class="total">80</td><td class="tier">✨ Crystal Clear</td>
+      </tr>
+      <tr>
+        <td>2</td><td class="co">Figma<small>Betting it owns the canvas AI refines in</small></td><td>8</td>
+        <td class="moatc">5.5</td><td class="moneyc">8.8</td><td class="lovec">8.7</td><td class="reckc">6.5</td>
+        <td class="total">71</td><td class="tier">⛅ Partly Cloudy</td>
+      </tr>
+      <tr>
+        <td>3</td><td class="co">Salesforce<small>Moat of inertia, not invincibility</small></td><td>4</td>
+        <td class="moatc">5.5</td><td class="moneyc">6.7</td><td class="lovec">8.0</td><td class="reckc">6.5</td>
+        <td class="total">64</td><td class="tier">⛅ Partly Cloudy</td>
+      </tr>
+      <tr>
+        <td>4</td><td class="co">Zoom<small>Hard to build, easy to leave</small></td><td>7</td>
+        <td class="moatc">3.8</td><td class="moneyc">5.6</td><td class="lovec">6.7</td><td class="reckc">4.0</td>
+        <td class="total">48</td><td class="tier">🌫️ The Fog</td>
+      </tr>
+      <tr>
+        <td>5</td><td class="co">Calendly<small>A wonderful product is not a moat</small></td><td>2</td>
+        <td class="moatc">2.5</td><td class="moneyc">6.4</td><td class="lovec">7.3</td><td class="reckc">3.0</td>
+        <td class="total">45</td><td class="tier">🌫️ The Fog</td>
+      </tr>
+    </table>
+    <div class="board-note">The headline: survival ranking ≠ build-difficulty ranking. Salesforce (RE 4) beats Zoom (RE 7) by sixteen points — hard-to-build buys nothing once the product commoditizes; easy-to-build costs nothing when switching is agony.</div>
+  </div>
+
+  <div class="tiers">
+    <h3>— WHAT THE BALL SAYS —</h3>
+    <div class="tier-row">
+      <div class="tier-card"><div class="emo">🔮</div><b>The Oracle</b><div class="range">88–100</div><p>Generational defensibility. Your risk is hubris.</p></div>
+      <div class="tier-card"><div class="emo">✨</div><b>Crystal Clear</b><div class="range">74–87</div><p>Five years is visible and bright. Widen the gap.</p></div>
+      <div class="tier-card"><div class="emo">⛅</div><b>Partly Cloudy</b><div class="range">60–73</div><p>Likely survives — often via acquisition.</p></div>
+      <div class="tier-card hot"><div class="emo">🌫️</div><b>The Fog</b><div class="range">45–59</div><p>Good product, no durable defense. Build a moat this year.</p></div>
+      <div class="tier-card"><div class="emo">🪞</div><b>Cracked Crystal</b><div class="range">30–44</div><p>Niche down hard, or exit with leverage.</p></div>
+      <div class="tier-card"><div class="emo">🎩</div><b>Jeeves'd</b><div class="range">0–29</div><p>You are the parable. Novelty was never a moat.</p></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="verb"><b>To get Jeeves'd</b> (v.): to go from beloved, novel, and venture-darling to obsolete —
+    because your core got commoditized and your brand couldn't save you.</div>
+    <div class="credit">Ryan Byrd · Ask Jeeves Crystal Ball Score™<br>github.com/theryanbyrd/ask-jeeves-crystal-ball</div>
+  </div>
+
+</div>
+</body>
+</html>
